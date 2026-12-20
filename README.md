@@ -120,18 +120,18 @@ Neither foundation model had ever seen a chest strap or a 130 Hz signal.
 The fine-tuning rows count training patients only. Every recording was cut into
 10-second pieces and converted to the strap's signal.
 
-| Dataset | Used for | Patients | 10-second pieces | ECG hours | Beats | Reference · licence |
-|---|---|---:|---:|---:|---:|---|
-| **HEEDB** | ECGFounder pre-training (hospital ECGs) | 1,818,247 | 10,771,552 | 29,921 | – | Li et al., *NEJM AI* 2025 · credentialed access (BDSP) |
-| **MIMIC-IV-ECG** | CLEF pre-training (hospital ECGs) | ≈160,000 | ≈800,000 | ≈2,222 | – | Gow et al., PhysioNet |
-| **Icentia11k** | Fine-tuning: wearable chest patch, up to two weeks | 9,498 | 19,602,818 | 54,452 | 24,019,419 | Tan et al., PhysioNet · CC BY-SA 4.0 |
-| **LTAFDB** | Fine-tuning: 24-hour Holters with atrial fibrillation | 25 | 118,827 | 330 | 158,709 | Petrutiu et al., *Europace* 2007 · ODC-By |
-| **CPSC2021** | Fine-tuning: Holters with AF that comes and goes | 29 | 36,018 | 100 | – | China Physiological Signal Challenge 2021 · CC BY 4.0 |
-| **PTB-XL** | Fine-tuning: short hospital ECGs, leads I and II | 15,021 | 34,832 | 97 | – | Wagner et al., *Scientific Data* 2020 · CC BY 4.0 |
-| **CPSC2020** | Fine-tuning: long wearable ECGs, many extra beats | 8 | 32,046 | 89 | 50,504 | China Physiological Signal Challenge 2020 (ICBEB) |
-| **CinC 2017** | Fine-tuning: short hand-held ECGs, AF and noise | 6,825* | 21,600 | 60 | – | Clifford et al., *Computing in Cardiology* 2017 · ODC-By |
-| **Fine-tuning total** | the six datasets above | **31,406** | **19,846,141** | **55,128** | **24,228,632** | |
-| **Overall total** | pre-training + fine-tuning | **≈2.01 million** | **≈31.4 million** | **≈87,271** | **24,228,632** | |
+| Dataset | Used for | Patients | ECG hours | Reference · licence |
+|---|---|---:|---:|---|
+| **HEEDB** | ECGFounder pre-training (hospital ECGs) | 1,818,247 | 29,921 | Li et al., *NEJM AI* 2025 · credentialed access (BDSP) |
+| **MIMIC-IV-ECG** | CLEF pre-training (hospital ECGs) | ≈160,000 | ≈2,222 | Gow et al., PhysioNet |
+| **Icentia11k** | Fine-tuning: wearable chest patch, up to two weeks | 9,498 | 54,452 | Tan et al., PhysioNet · CC BY-SA 4.0 |
+| **LTAFDB** | Fine-tuning: 24-hour Holters with atrial fibrillation | 25 | 330 | Petrutiu et al., *Europace* 2007 · ODC-By |
+| **CPSC2021** | Fine-tuning: Holters with AF that comes and goes | 29 | 100 | China Physiological Signal Challenge 2021 · CC BY 4.0 |
+| **PTB-XL** | Fine-tuning: short hospital ECGs, leads I and II | 15,021 | 97 | Wagner et al., *Scientific Data* 2020 · CC BY 4.0 |
+| **CPSC2020** | Fine-tuning: long wearable ECGs, many extra beats | 8 | 89 | China Physiological Signal Challenge 2020 (ICBEB) |
+| **CinC 2017** | Fine-tuning: short hand-held ECGs, AF and noise | 6,825* | 60 | Clifford et al., *Computing in Cardiology* 2017 · ODC-By |
+| **Fine-tuning total** | the six datasets above | **31,406** | **55,128** | |
+| **Overall total** | pre-training + fine-tuning | **≈2.01 million** | **≈87,271** | |
 
 <sub>* CinC 2017 counts recordings, not patients. ≈ MIMIC-IV-ECG holds about
 800,000 ECGs from about 160,000 patients. Every HEEDB and MIMIC-IV-ECG ECG lasts
@@ -143,9 +143,9 @@ its own. Noise for augmentation comes from the MIT-BIH Noise Stress Test Databas
 
 | Model | Before (pre-training) | Added here | Final |
 |---|---|---|---|
-| **ECGFounder** | 10,771,552 ECGs · 29,921 h · 1,818,247 patients | 19,846,141 pieces · 55,128 h · 31,406 patients | **≈30.6 million pieces · 85,049 h · ≈1.85 million patients** |
-| **CLEF-Medium** | ≈800,000 ECGs · ≈2,222 h · ≈160,000 patients | the same 19,846,141 pieces · 55,128 h | **≈20.6 million pieces · ≈57,350 h · ≈191,000 patients** |
-| **Beat model** | nothing (trained from scratch) | 24,228,632 beats from Icentia11k, LTAFDB and CPSC2020 | **24,228,632 beats · 9,531 patients** |
+| **ECGFounder** | 29,921 h · 1,818,247 patients (HEEDB) | 55,128 h · 31,406 patients | **85,049 h · ≈1.85 million patients** |
+| **CLEF-Medium** | ≈2,222 h · ≈160,000 patients (MIMIC-IV-ECG) | 55,128 h · 31,406 patients | **≈57,350 h · ≈191,000 patients** |
+| **Beat model** | nothing (trained from scratch) | Icentia11k, LTAFDB and CPSC2020: 54,871 h · 9,531 patients | **54,871 h · 9,531 patients** |
 
 **Kept apart for testing only, never trained on:** SHDB-AF (98 patients),
 the MIT-BIH Atrial Fibrillation Database (AFDB, 23 patients), and the

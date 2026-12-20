@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="docs/open-holter.pdf"><img src="docs/images/cover.png" alt="open-holter presentation, slide 1 of 11. Click to open the presentation." width="100%"></a>
+  <a href="docs/open-holter.pdf"><img src="docs/images/cover.png" alt="open-holter presentation, slide 1 of 10. Click to open the presentation." width="100%"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 
 ## The idea in 30 seconds
 
-> ### 📽️ PRESENTATION OF THE WHOLE PROJECT IN 11 SLIDES → [**Slides**](docs/open-holter.pdf)
+> ### 📽️ PRESENTATION OF THE WHOLE PROJECT IN 10 SLIDES → [**Slides**](docs/open-holter.pdf)
 
 A hospital Holter records your heart for **one day to one week**. Some
 symptoms come only **every few days or weeks**, so the test is often clean and
@@ -153,8 +153,10 @@ Icentia11k patients 10,000–10,999.
 
 ### 3. Before and after training: all three models
 
-Share of problems found at 5 % false alarms: 10-second pieces for ECGFounder
-and CLEF-Medium, single beats for the beat model.
+We started from models that were already trained, and fine-tuned them to
+improve them further. **All results are measured on validation patients, who were
+never used for training.** Share of problems found at 5 % false alarms:
+10-second pieces for ECGFounder and CLEF-Medium, single beats for the beat model.
 
 | Finding | ECGFounder before → after | CLEF-Medium before → after | Beat model before → after |
 |---|:---:|:---:|:---:|

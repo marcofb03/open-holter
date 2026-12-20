@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="docs/open-holter.pdf"><img src="docs/images/cover.png" alt="open-holter presentation, slide 1 of 12. Click to open the presentation." width="100%"></a>
+  <a href="docs/open-holter.pdf"><img src="docs/images/cover.png" alt="open-holter presentation, slide 1 of 11. Click to open the presentation." width="100%"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 
 ## The idea in 30 seconds
 
-> ### 📽️ PRESENTATION OF THE WHOLE PROJECT IN 12 SLIDES → [**Slides**](docs/open-holter.pdf)
+> ### 📽️ PRESENTATION OF THE WHOLE PROJECT IN 11 SLIDES → [**Slides**](docs/open-holter.pdf)
 
 A hospital Holter records your heart for **one day to one week**. Some
 symptoms come only **every few days or weeks**, so the test is often clean and
@@ -115,57 +115,63 @@ movement). A small **beat model** was trained from scratch.
 
 Neither foundation model had ever seen a chest strap or a 130 Hz signal.
 
-### 2. What we added (fine-tuning data, all public)
+### 2. All the training data: before + added = final
 
-Training patients only. Each recording was cut into 10-second pieces and
-converted to the strap's signal.
+The fine-tuning rows count training patients only. Every recording was cut into
+10-second pieces and converted to the strap's signal.
 
-| Dataset | What it is | Patients | 10-second pieces | ECG hours | Reference · licence |
-|---|---|---:|---:|---:|---|
-| **Icentia11k** | Wearable chest patch, up to two weeks | 9,498 | 19,602,818 | 54,452 | Tan et al., PhysioNet · CC BY-SA 4.0 |
-| **LTAFDB** | 24-hour Holters with atrial fibrillation | 25 | 118,827 | 330 | Petrutiu et al., *Europace* 2007 · ODC-By |
-| **CPSC2021** | Holters with AF that comes and goes | 29 | 36,018 | 100 | China Physiological Signal Challenge 2021 · CC BY 4.0 |
-| **PTB-XL** | Short hospital ECGs, leads I and II | 15,021 | 34,832 | 97 | Wagner et al., *Scientific Data* 2020 · CC BY 4.0 |
-| **CPSC2020** | Long wearable ECGs with many extra beats | 8 | 32,046 | 89 | China Physiological Signal Challenge 2020 (ICBEB) |
-| **CinC 2017** | Short hand-held ECGs, AF and noise | 6,825* | 21,600 | 60 | Clifford et al., *Computing in Cardiology* 2017 · ODC-By |
-| **Total** | | | **19,846,141** | **55,128** | |
+| Dataset | Used for | Patients | 10-second pieces | ECG hours | Beats | Reference · licence |
+|---|---|---:|---:|---:|---:|---|
+| **HEEDB** | ECGFounder pre-training (hospital ECGs) | 1,818,247 | 10,771,552 | 29,921 | – | Li et al., *NEJM AI* 2025 · credentialed access (BDSP) |
+| **MIMIC-IV-ECG** | CLEF pre-training (hospital ECGs) | ≈160,000 | ≈800,000 | ≈2,222 | – | Gow et al., PhysioNet |
+| **Icentia11k** | Fine-tuning: wearable chest patch, up to two weeks | 9,498 | 19,602,818 | 54,452 | 24,019,419 | Tan et al., PhysioNet · CC BY-SA 4.0 |
+| **LTAFDB** | Fine-tuning: 24-hour Holters with atrial fibrillation | 25 | 118,827 | 330 | 158,709 | Petrutiu et al., *Europace* 2007 · ODC-By |
+| **CPSC2021** | Fine-tuning: Holters with AF that comes and goes | 29 | 36,018 | 100 | – | China Physiological Signal Challenge 2021 · CC BY 4.0 |
+| **PTB-XL** | Fine-tuning: short hospital ECGs, leads I and II | 15,021 | 34,832 | 97 | – | Wagner et al., *Scientific Data* 2020 · CC BY 4.0 |
+| **CPSC2020** | Fine-tuning: long wearable ECGs, many extra beats | 8 | 32,046 | 89 | 50,504 | China Physiological Signal Challenge 2020 (ICBEB) |
+| **CinC 2017** | Fine-tuning: short hand-held ECGs, AF and noise | 6,825* | 21,600 | 60 | – | Clifford et al., *Computing in Cardiology* 2017 · ODC-By |
+| **Fine-tuning total** | the six datasets above | **31,406** | **19,846,141** | **55,128** | **24,228,632** | |
+| **Overall total** | pre-training + fine-tuning | **≈2.01 million** | **≈31.4 million** | **≈87,271** | **24,228,632** | |
 
-<sub>* CinC 2017 counts recordings, not patients. Noise for augmentation comes
-from the MIT-BIH Noise Stress Test Database (NSTDB, ODC-By).</sub>
+<sub>* CinC 2017 counts recordings, not patients. ≈ MIMIC-IV-ECG holds about
+800,000 ECGs from about 160,000 patients. Every HEEDB and MIMIC-IV-ECG ECG lasts
+10 s. The overall total adds both pre-training sets, although each model saw only
+its own. Noise for augmentation comes from the MIT-BIH Noise Stress Test Database
+(NSTDB, ODC-By).</sub>
 
-### 3. The final training data per model
+**What each model saw in the end:**
 
 | Model | Before (pre-training) | Added here | Final |
 |---|---|---|---|
-| **ECGFounder** | over 10 million hospital ECGs (HEEDB) | 19.8 million strap-like 10-s pieces, 55,128 h | hospital ECGs **+** 55,128 h of long-term and wearable ECG |
-| **CLEF-Medium** | MIMIC-IV-ECG | the same 19.8 million pieces | hospital ECGs **+** 55,128 h of long-term and wearable ECG |
-| **Beat model** | – | **24.2 million single beats** from Icentia11k, LTAFDB and CPSC2020 | 24.2 million beats |
+| **ECGFounder** | 10,771,552 ECGs · 29,921 h · 1,818,247 patients | 19,846,141 pieces · 55,128 h · 31,406 patients | **≈30.6 million pieces · 85,049 h · ≈1.85 million patients** |
+| **CLEF-Medium** | ≈800,000 ECGs · ≈2,222 h · ≈160,000 patients | the same 19,846,141 pieces · 55,128 h | **≈20.6 million pieces · ≈57,350 h · ≈191,000 patients** |
+| **Beat model** | nothing (trained from scratch) | 24,228,632 beats from Icentia11k, LTAFDB and CPSC2020 | **24,228,632 beats · 9,531 patients** |
 
 **Kept apart for testing only, never trained on:** SHDB-AF (98 patients),
 the MIT-BIH Atrial Fibrillation Database (AFDB, 23 patients), and the
 Icentia11k patients 10,000–10,999.
 
-### 4. Before and after fine-tuning
+### 3. Before and after training: all three models
 
-Share of 10-second pieces with the problem that the model finds, at 5 % false
-alarms:
+Share of problems found at 5 % false alarms: 10-second pieces for ECGFounder
+and CLEF-Medium, single beats for the beat model.
 
-| Finding | ECGFounder before → after | CLEF-Medium before → after |
-|---|:---:|:---:|
-| VT (fast ventricular run) | 56 % → **91 %** | 80 % → **96 %** |
-| AF (atrial fibrillation) | 90 % → **99.8 %** | 80 % → **99.7 %** |
-| SVT (fast upper-chamber run) | 15 % → **93 %** | 63 % → **92 %** |
-| PVC (single ventricular extra beat) | 56 % → **98 %** | 63 % → **98 %** |
-| PAC (single atrial extra beat) | 83 % → **93 %** | 47 % → **92 %** |
-| Pause | 3 % → **92 %** | 85 % → **93 %** |
+| Finding | ECGFounder before → after | CLEF-Medium before → after | Beat model before → after |
+|---|:---:|:---:|:---:|
+| VT (fast ventricular run) | 56 % → **91 %** | 80 % → **96 %** | – |
+| AF (atrial fibrillation) | 90 % → **99.8 %** | 80 % → **99.7 %** | – |
+| SVT (fast upper-chamber run) | 15 % → **93 %** | 63 % → **92 %** | – |
+| PVC (single ventricular extra beat) | 56 % → **98 %** | 63 % → **98 %** | 5 % → **98 %** |
+| PAC (single atrial extra beat) | 83 % → **93 %** | 47 % → **92 %** | 5 % → **93 %** |
+| Pause | 3 % → **92 %** | 85 % → **93 %** | – |
 
 <sub>Measured on validation patients, who also helped pick the best version, so
 probably a little optimistic. CLEF "before" is the original model plus a simple
-classifier.</sub>
+classifier. The beat model was trained from scratch and reads one beat at a time:
+its "before" is a blank model, which at 5 % false alarms finds 5 %.</sub>
 
 | | |
 |---|---|
-| ⏱️ **Training** | 385 hours on 24 CPU cores, no graphics card (9,236 core-hours). The best versions took 201 hours. |
 | 🧪 **Starting point** | Benchmark of the downloaded models on 344 held-out patients and 4,925 hours at 130 Hz: [ai/benchmark/RESULTS.md](ai/benchmark/RESULTS.md). |
 | 📬 **Want the updated model?** | Open an issue on this repository. Weights trained on Icentia11k are shared under CC BY-SA 4.0. |
 

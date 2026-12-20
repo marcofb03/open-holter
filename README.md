@@ -1,5 +1,10 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="open-holter: a home-made heart monitor that records for weeks, and gives you your own ECG" width="100%">
+  <a href="docs/open-holter.pdf"><img src="docs/images/slides.gif" alt="open-holter presentation: the 12 slides play one after another. Click to open the full presentation." width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="docs/open-holter.pdf"><img alt="Open the presentation: 12 slides" src="https://img.shields.io/badge/%E2%96%B6%20OPEN%20THE%20PRESENTATION-12%20slides-B71C1C?style=for-the-badge"></a>
+  <a href="docs/open-holter.pptx"><img alt="Download PowerPoint" src="https://img.shields.io/badge/download-PowerPoint-1F1B24?style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -13,7 +18,7 @@
 
 <p align="center">
   <b>Chest strap → phone → your own raw ECG, for weeks → short strips a cardiologist can read.</b><br>
-  <a href="docs/open-holter.pptx">📽️ Slides</a> ·
+  <a href="docs/open-holter.pdf">📽️ Presentation</a> ·
   <a href="android/README.md">📱 App</a> ·
   <a href="analysis/README.md">🔬 Analysis</a> ·
   <a href="ai/benchmark/RESULTS.md">🤖 AI benchmark</a>
@@ -22,6 +27,8 @@
 ---
 
 ## The idea in 30 seconds
+
+> ### 📽️ PRESENTATION OF THE WHOLE PROJECT IN 12 SLIDES → [**Slides**](docs/open-holter.pdf)
 
 A hospital Holter records your heart for **one day to one week**. Some
 symptoms come only **every few days or weeks**, so the test is often clean and
@@ -191,7 +198,7 @@ it is weak.
 | `analysis/tests/`, `analysis/tools/` | Synthetic tests (run in CI) and validation on PhysioNet databases. |
 | `ai/` | Open AI second readers (ECGFounder, heartKIT, CLEF) and the cross-system benchmark with the sensitivity-first router. |
 | `ai/finetune/`, `ai/FINETUNING_PLAN.md` | Fine-tuning kit: public datasets → H10-like shards, resumable Slurm training. |
-| `docs/` | The [project slides](docs/open-holter.pptx) and the images on this page. |
+| `docs/` | The project presentation ([PDF](docs/open-holter.pdf), [PowerPoint](docs/open-holter.pptx)) and the images on this page. |
 | `.github/workflows/` | Automatic checks: analysis tests, AI tests and Android build. |
 | `data/`, `reports/` | Local only, never committed: recordings, downloaded datasets, generated reports. |
 

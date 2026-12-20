@@ -1,10 +1,9 @@
 <p align="center">
-  <a href="docs/open-holter.pdf"><img src="docs/images/slides.gif" alt="open-holter presentation: the 12 slides play one after another. Click to open the full presentation." width="100%"></a>
+  <a href="docs/open-holter.pdf"><img src="docs/images/cover.png" alt="open-holter presentation, slide 1 of 12. Click to open the presentation." width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="docs/open-holter.pdf"><img alt="Open the presentation: 12 slides" src="https://img.shields.io/badge/%E2%96%B6%20OPEN%20THE%20PRESENTATION-12%20slides-B71C1C?style=for-the-badge"></a>
-  <a href="docs/open-holter.pptx"><img alt="Download PowerPoint" src="https://img.shields.io/badge/download-PowerPoint-1F1B24?style=for-the-badge"></a>
+  <a href="docs/open-holter.pdf"><img alt="Open the presentation" src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20presentation-B71C1C?style=for-the-badge"></a>
 </p>
 
 <p align="center">

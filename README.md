@@ -56,7 +56,7 @@ costs about €90 plus a phone:
 <table>
   <tr>
     <td align="center" width="33%"><img src="docs/images/app-record.jpg" alt="Recording screen with live ECG, heart rate and the Mark symptom button" width="230"><br><b>Record</b><br><sub>Live ECG and heart rate. One big button marks a symptom.</sub></td>
-    <td align="center" width="33%"><img src="docs/images/app-markers.jpg" alt="Calendar of symptom markers and trainings (details blurred for privacy)" width="230"><br><b>Find it again</b><br><sub>Every marker is on a calendar, with your comment.</sub></td>
+    <td align="center" width="33%"><img src="docs/images/app-markers.jpg" alt="Calendar of symptom markers in red and a training in blue (the symptom comment is blurred)" width="230"><br><b>Find it again</b><br><sub>Every marker is on a calendar, with your comment.</sub></td>
     <td align="center" width="33%"><img src="docs/images/app-measure.jpg" alt="ECG strips with three measured intervals" width="230"><br><b>Measure</b><br><sub>Tap two beats to measure the time between them.</sub></td>
   </tr>
   <tr>
@@ -66,7 +66,7 @@ costs about €90 plus a phone:
   </tr>
 </table>
 
-<sub>Screenshots from a real recording. The symptom calendar is blurred for privacy.</sub>
+<sub>Screenshots from a real recording. The symptom comment is blurred for privacy.</sub>
 
 ## How it works
 
@@ -94,10 +94,52 @@ computer.
 
 ## The AI: teaching open models to read a chest strap
 
-Two open models that learned from hospital ECGs (**ECGFounder** and
-**CLEF-Medium**) were trained again on **19.8 million** ten-second pieces of
-public ECG, converted to look like the strap's signal. A small **beat model**
-was trained from scratch on 24.2 million single beats.
+Two open foundation models learned from **hospital ECGs**. They were then
+trained again on **public long-term and wearable ECG**, converted to look like
+the strap's signal (one lead, 130 Hz, strap-like filtering, noise and
+movement). A small **beat model** was trained from scratch.
+
+### 1. Where the models started (pre-training, by their authors)
+
+| Model | Pre-trained on | Source |
+|---|---|---|
+| **ECGFounder** (1-lead) | Harvard-Emory ECG Database (HEEDB): **over 10 million** hospital ECGs | Li et al., *NEJM AI* 2025;2(7):AIoa2401033 · [code and weights](https://github.com/PKUDigitalHealth/ECGFounder) (MIT) |
+| **CLEF-Medium** | MIMIC-IV-ECG: diagnostic 12-lead ECGs from the MIMIC-IV hospital database, used one lead at a time | Shu et al., arXiv:2512.02180 · [Nokia Bell Labs](https://github.com/Nokia-Bell-Labs/ecg-foundation-model) |
+| **Beat model** | nothing: trained from scratch | this repository, [`ai/finetune/`](ai/finetune/README.md) |
+
+Neither foundation model had ever seen a chest strap or a 130 Hz signal.
+
+### 2. What we added (fine-tuning data, all public)
+
+Training patients only. Each recording was cut into 10-second pieces and
+converted to the strap's signal.
+
+| Dataset | What it is | Patients | 10-second pieces | ECG hours | Reference · licence |
+|---|---|---:|---:|---:|---|
+| **Icentia11k** | Wearable chest patch, up to two weeks | 9,498 | 19,602,818 | 54,452 | Tan et al., PhysioNet · CC BY-SA 4.0 |
+| **LTAFDB** | 24-hour Holters with atrial fibrillation | 25 | 118,827 | 330 | Petrutiu et al., *Europace* 2007 · ODC-By |
+| **CPSC2021** | Holters with AF that comes and goes | 29 | 36,018 | 100 | China Physiological Signal Challenge 2021 · CC BY 4.0 |
+| **PTB-XL** | Short hospital ECGs, leads I and II | 15,021 | 34,832 | 97 | Wagner et al., *Scientific Data* 2020 · CC BY 4.0 |
+| **CPSC2020** | Long wearable ECGs with many extra beats | 8 | 32,046 | 89 | China Physiological Signal Challenge 2020 (ICBEB) |
+| **CinC 2017** | Short hand-held ECGs, AF and noise | 6,825* | 21,600 | 60 | Clifford et al., *Computing in Cardiology* 2017 · ODC-By |
+| **Total** | | | **19,846,141** | **55,128** | |
+
+<sub>* CinC 2017 counts recordings, not patients. Noise for augmentation comes
+from the MIT-BIH Noise Stress Test Database (NSTDB, ODC-By).</sub>
+
+### 3. The final training data per model
+
+| Model | Before (pre-training) | Added here | Final |
+|---|---|---|---|
+| **ECGFounder** | over 10 million hospital ECGs (HEEDB) | 19.8 million strap-like 10-s pieces, 55,128 h | hospital ECGs **+** 55,128 h of long-term and wearable ECG |
+| **CLEF-Medium** | MIMIC-IV-ECG | the same 19.8 million pieces | hospital ECGs **+** 55,128 h of long-term and wearable ECG |
+| **Beat model** | – | **24.2 million single beats** from Icentia11k, LTAFDB and CPSC2020 | 24.2 million beats |
+
+**Kept apart for testing only, never trained on:** SHDB-AF (98 patients),
+the MIT-BIH Atrial Fibrillation Database (AFDB, 23 patients), and the
+Icentia11k patients 10,000–10,999.
+
+### 4. Before and after fine-tuning
 
 Share of 10-second pieces with the problem that the model finds, at 5 % false
 alarms:
@@ -118,9 +160,8 @@ classifier.</sub>
 | | |
 |---|---|
 | ⏱️ **Training** | 385 hours on 24 CPU cores, no graphics card (9,236 core-hours). The best versions took 201 hours. |
-| 📚 **Data** | About 55,000 hours of public ECG: Icentia11k, LTAFDB, CPSC2021, PTB-XL, CPSC2020, CinC 2017. SHDB-AF and AFDB were kept only for testing. |
 | 🧪 **Starting point** | Benchmark of the downloaded models on 344 held-out patients and 4,925 hours at 130 Hz: [ai/benchmark/RESULTS.md](ai/benchmark/RESULTS.md). |
-| 📬 **Want the updated model?** | Open an issue on this repository. |
+| 📬 **Want the updated model?** | Open an issue on this repository. Weights trained on Icentia11k are shared under CC BY-SA 4.0. |
 
 ## Get started
 
